@@ -1,0 +1,387 @@
+*{
+margin:0;
+padding:0;
+box-sizing:border-box;
+font-family:Arial, Helvetica, sans-serif;
+}
+
+body{
+background:#050505;
+color:white;
+display:flex;
+justify-content:center;
+align-items:center;
+min-height:100vh;
+overflow-x:hidden;
+}
+
+.app{
+width:100%;
+max-width:900px;
+padding:20px;
+}
+
+/* ================= HEADER ================= */
+
+.header{
+display:flex;
+justify-content:space-between;
+align-items:center;
+margin-bottom:20px;
+flex-wrap:wrap;
+}
+
+.branding{
+display:flex;
+flex-direction:column;
+}
+
+.title{
+font-size:36px;
+color:#00ff88;
+letter-spacing:2px;
+text-shadow:0 0 15px #00ff88;
+}
+
+.subtitle{
+font-size:12px;
+opacity:0.6;
+}
+
+.scoreboard{
+display:flex;
+gap:15px;
+flex-wrap:wrap;
+}
+
+.score-box{
+background:#111;
+padding:10px 16px;
+border-radius:8px;
+text-align:center;
+min-width:70px;
+border:1px solid #222;
+}
+
+.score-box .label{
+display:block;
+font-size:11px;
+opacity:0.6;
+}
+
+.score-box span{
+font-size:18px;
+font-weight:bold;
+}
+
+/* ================= GAME AREA ================= */
+
+.game-area{
+display:flex;
+justify-content:center;
+align-items:center;
+}
+
+.canvas-wrapper{
+position:relative;
+}
+
+canvas{
+background:#000;
+border:2px solid #111;
+box-shadow:
+0 0 20px rgba(0,255,120,0.2),
+inset 0 0 20px rgba(0,255,120,0.1);
+}
+
+/* ================= OVERLAY ================= */
+
+.overlay{
+position:absolute;
+top:0;
+left:0;
+right:0;
+bottom:0;
+display:flex;
+justify-content:center;
+align-items:center;
+background:rgba(0,0,0,0.8);
+backdrop-filter:blur(4px);
+opacity:0;
+pointer-events:none;
+transition:0.3s;
+}
+
+.overlay.active{
+opacity:1;
+pointer-events:auto;
+}
+
+/* ================= MENU ================= */
+
+.menu{
+background:#0b0b0b;
+border:1px solid #222;
+padding:30px;
+border-radius:10px;
+text-align:center;
+width:260px;
+}
+
+.menu h2{
+margin-bottom:15px;
+}
+
+.menu-section{
+margin-top:15px;
+}
+
+.menu-section h3{
+font-size:14px;
+margin-bottom:8px;
+opacity:0.8;
+}
+
+.option-row{
+display:flex;
+justify-content:center;
+gap:10px;
+flex-wrap:wrap;
+font-size:13px;
+}
+
+.option-row label{
+cursor:pointer;
+}
+
+.controls-info{
+margin-top:15px;
+font-size:12px;
+opacity:0.7;
+}
+
+/* ================= BUTTONS ================= */
+
+.btn{
+background:#111;
+border:1px solid #333;
+color:white;
+padding:10px 18px;
+margin-top:10px;
+border-radius:6px;
+cursor:pointer;
+transition:0.2s;
+}
+
+.btn:hover{
+background:#222;
+}
+
+.btn.primary{
+background:#00ff88;
+color:black;
+border:none;
+font-weight:bold;
+}
+
+.btn.primary:hover{
+background:#00dd77;
+}
+
+.btn.danger{
+background:#ff4444;
+border:none;
+}
+
+.btn.danger:hover{
+background:#ff2222;
+}
+
+/* ================= CONTROL PANEL ================= */
+
+.control-panel{
+margin-top:25px;
+display:grid;
+grid-template-columns:repeat(auto-fit,minmax(180px,1fr));
+gap:20px;
+}
+
+.control-panel h3{
+margin-bottom:8px;
+font-size:14px;
+opacity:0.9;
+}
+
+/* ================= THEMES ================= */
+
+.theme-row{
+display:flex;
+flex-wrap:wrap;
+gap:6px;
+}
+
+.theme-btn{
+padding:6px 10px;
+font-size:12px;
+border:none;
+border-radius:6px;
+cursor:pointer;
+background:var(--c);
+color:black;
+font-weight:bold;
+}
+
+/* ================= TOGGLES ================= */
+
+.toggle{
+display:flex;
+align-items:center;
+gap:6px;
+font-size:13px;
+margin-bottom:5px;
+cursor:pointer;
+}
+
+/* ================= SETTINGS ================= */
+
+select{
+background:#111;
+color:white;
+border:1px solid #333;
+padding:5px;
+border-radius:4px;
+margin-left:6px;
+}
+
+/* ================= FINAL SCORE ================= */
+
+.final-score{
+margin:15px 0;
+}
+
+.final-score h3{
+font-size:32px;
+color:#00ff88;
+text-shadow:0 0 10px #00ff88;
+}
+
+/* ================= FOOTER ================= */
+
+.footer{
+margin-top:30px;
+text-align:center;
+font-size:12px;
+opacity:0.5;
+}
+
+/* ================= MOBILE ================= */
+
+@media (max-width:700px){
+
+canvas{
+width:90vw;
+height:90vw;
+}
+
+.header{
+flex-direction:column;
+gap:10px;
+align-items:flex-start;
+}
+
+.scoreboard{
+width:100%;
+justify-content:space-between;
+}
+
+.title{
+font-size:28px;
+}
+
+.menu{
+width:90%;
+}
+
+}
+
+/* ================= SMALL MOBILE ================= */
+
+@media (max-width:420px){
+
+.score-box{
+padding:6px 10px;
+font-size:12px;
+}
+
+.title{
+font-size:24px;
+}
+
+.control-panel{
+grid-template-columns:1fr;
+}
+
+}
+
+/* ================= SCROLLBAR ================= */
+
+::-webkit-scrollbar{
+width:8px;
+}
+
+::-webkit-scrollbar-track{
+background:#050505;
+}
+
+::-webkit-scrollbar-thumb{
+background:#222;
+border-radius:4px;
+}
+
+/* ================= ANIMATIONS ================= */
+
+@keyframes pulseGlow{
+
+0%{
+box-shadow:0 0 10px rgba(0,255,120,0.2);
+}
+
+50%{
+box-shadow:0 0 20px rgba(0,255,120,0.4);
+}
+
+100%{
+box-shadow:0 0 10px rgba(0,255,120,0.2);
+}
+
+}
+
+canvas{
+animation:pulseGlow 3s infinite;
+}
+
+/* ================= EXTRA VISUAL POLISH ================= */
+
+.menu{
+box-shadow:
+0 0 20px rgba(0,0,0,0.6),
+0 0 40px rgba(0,255,120,0.05);
+}
+
+.theme-btn:hover{
+transform:scale(1.05);
+}
+
+.btn:active{
+transform:scale(0.95);
+}
+
+.score-box{
+transition:0.2s;
+}
+
+.score-box:hover{
+background:#161616;
+}
+
+/* ================= END ================= */

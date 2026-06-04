@@ -1,0 +1,277 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Neon Snake Pro</title>
+<meta name="description" content="Modern Neon Snake Game">
+<link rel="stylesheet" href="style.css">
+
+<!-- PWA / Mobile polish -->
+<meta name="theme-color" content="#000000">
+<link rel="icon" href="data:,">
+
+</head>
+<body>
+
+<div class="app">
+
+    <!-- ================= HEADER ================= -->
+    <header class="header">
+
+        <div class="branding">
+            <h1 class="title">NEON SNAKE</h1>
+            <p class="creator">Created by Yasin</p>
+            
+        </div>
+
+        <div class="scoreboard">
+
+            <div class="score-box">
+                <span class="label">Score</span>
+                <span id="score">0</span>
+            </div>
+
+            <div class="score-box">
+                <span class="label">Best</span>
+                <span id="best">0</span>
+            </div>
+
+            <div class="score-box">
+                <span class="label">Level</span>
+                <span id="level">1</span>
+            </div>
+
+            <div class="score-box">
+                <span class="label">Speed</span>
+                <span id="speed">1x</span>
+            </div>
+
+        </div>
+
+    </header>
+
+    <!-- ================= MAIN GAME AREA ================= -->
+    <main class="game-area">
+
+        <div class="canvas-wrapper">
+
+            <canvas id="game" width="600" height="600"></canvas>
+
+            <!-- ===== START SCREEN ===== -->
+            <div id="startScreen" class="overlay active">
+                <div class="menu">
+
+                    <h2>Start Game</h2>
+
+                    <button id="startBtn" class="btn primary">
+                        ▶ Play
+                    </button>
+
+                    <div class="menu-section">
+
+                        <h3>Game Mode</h3>
+
+                        <div class="option-row">
+                            <label>
+                                <input type="radio" name="mode" value="classic" checked>
+                                Classic
+                            </label>
+
+                            <label>
+                                <input type="radio" name="mode" value="noWalls">
+                                No Walls
+                            </label>
+
+                            <label>
+                                <input type="radio" name="mode" value="hardcore">
+                                Hardcore
+                            </label>
+                        </div>
+
+                    </div>
+
+                    <div class="menu-section">
+
+                        <h3>Difficulty</h3>
+
+                        <div class="option-row">
+                            <label>
+                                <input type="radio" name="difficulty" value="easy" checked>
+                                Easy
+                            </label>
+
+                            <label>
+                                <input type="radio" name="difficulty" value="normal">
+                                Normal
+                            </label>
+
+                            <label>
+                                <input type="radio" name="difficulty" value="hard">
+                                Hard
+                            </label>
+                        </div>
+
+                    </div>
+
+                    <div class="controls-info">
+                        <p>Arrow Keys / WASD to Move</p>
+                        <p>Space = Pause</p>
+                        <p>R = Restart</p>
+                        <p>Swipe on Mobile</p>
+                    </div>
+
+                </div>
+            </div>
+
+            <!-- ===== PAUSE SCREEN ===== -->
+            <div id="pauseScreen" class="overlay">
+                <div class="menu">
+                    <h2>Paused</h2>
+                    <button id="resumeBtn" class="btn primary">Resume</button>
+                    <button id="restartFromPauseBtn" class="btn">Restart</button>
+                </div>
+            </div>
+
+            <!-- ===== GAME OVER SCREEN ===== -->
+            <div id="gameOverScreen" class="overlay">
+                <div class="menu">
+
+                    <h2>Game Over</h2>
+
+                    <div class="final-score">
+                        <p>Your Score:</p>
+                        <h3 id="finalScore">0</h3>
+                    </div>
+
+                    <button id="restartBtn" class="btn primary">
+                        Play Again
+                    </button>
+
+                    <button id="backToMenuBtn" class="btn">
+                        Main Menu
+                    </button>
+
+                </div>
+            </div>
+
+        </div>
+
+    </main>
+
+    <!-- ================= CONTROL PANEL ================= -->
+    <section class="control-panel">
+
+        <div class="themes">
+
+            <h3>Theme</h3>
+
+            <div class="theme-row">
+                <button class="theme-btn" data-color="#00ff88" style="--c:#00ff88">Green</button>
+                <button class="theme-btn" data-color="#00ccff" style="--c:#00ccff">Blue</button>
+                <button class="theme-btn" data-color="#ff00cc" style="--c:#ff00cc">Pink</button>
+                <button class="theme-btn" data-color="#ffaa00" style="--c:#ffaa00">Orange</button>
+                <button class="theme-btn" data-color="#ffffff" style="--c:#ffffff">White</button>
+            </div>
+
+        </div>
+
+        <div class="visual-options">
+
+            <h3>Visual Effects</h3>
+
+            <label class="toggle">
+                <input type="checkbox" id="gridToggle" checked>
+                Animated Grid
+            </label>
+
+            <label class="toggle">
+                <input type="checkbox" id="particlesToggle" checked>
+                Particles
+            </label>
+
+            <label class="toggle">
+                <input type="checkbox" id="glowToggle" checked>
+                Glow Effect
+            </label>
+
+            <label class="toggle">
+                <input type="checkbox" id="waveToggle" checked>
+                Wavy Snake
+            </label>
+
+            <label class="toggle">
+                <input type="checkbox" id="explosionToggle" checked>
+                Explosion on Death
+            </label>
+
+        </div>
+
+        <div class="audio-options">
+
+            <h3>Sound</h3>
+
+            <label class="toggle">
+                <input type="checkbox" id="soundToggle" checked>
+                Sound Effects
+            </label>
+
+            <label class="toggle">
+                <input type="checkbox" id="musicToggle">
+                Background Music
+            </label>
+
+        </div>
+
+        <div class="game-options">
+
+            <h3>Game Settings</h3>
+
+            <div class="option-row">
+                <label>
+                    Grid Size
+                    <select id="gridSizeSelect">
+                        <option value="20" selected>20</option>
+                        <option value="25">25</option>
+                        <option value="30">30</option>
+                    </select>
+                </label>
+            </div>
+
+            <div class="option-row">
+                <label>
+                    Speed Multiplier
+                    <select id="speedMultiplierSelect">
+                        <option value="1" selected>1x</option>
+                        <option value="1.5">1.5x</option>
+                        <option value="2">2x</option>
+                    </select>
+                </label>
+            </div>
+
+            <button id="resetBestBtn" class="btn danger">
+                Reset Best Score
+            </button>
+
+        </div>
+
+    </section>
+
+    <!-- ================= FOOTER ================= -->
+    <footer class="footer">
+        <p>Built with HTML5 Canvas + Vanilla JS</p>
+        <p>Optimized for Desktop & Mobile</p>
+    </footer>
+
+</div>
+
+<!-- ================= AUDIO ASSETS ================= -->
+<audio id="eatSound" preload="auto"></audio>
+<audio id="deathSound" preload="auto"></audio>
+<audio id="bgMusic" loop preload="auto"></audio>
+
+<!-- ================= SCRIPT ================= -->
+<script src="game.js"></script>
+
+</body>
+</html>
